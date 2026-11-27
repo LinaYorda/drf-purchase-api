@@ -7,6 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "django>=6.1.1",
     "django-cors-headers>=4.9.0",
+    "django-prometheus>=2.4.0",
     "djangorestframework>=3.18.1",
     "factory-boy>=3.3.3",
     "python-dotenv>=1.2.3",

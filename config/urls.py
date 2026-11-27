@@ -32,4 +32,5 @@ urlpatterns = [
 
     path('api/stats/',StatsView.as_view()),
     path('api/change-password/', auth_views.change_password),
+    path('', include('django_prometheus.urls')),
 ]
