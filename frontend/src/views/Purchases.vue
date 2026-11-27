@@ -6,6 +6,8 @@
 
 
     const formModal = ref(null)
+    const successDialogRef=ref(null)
+    const successMessage=ref('')
     function openAddModal() {
       formModal.value?.open()
     }
@@ -53,6 +55,13 @@
         hasPrevious.value = !!data.previous
     }
 
+    function onPurchaseCreated() {
+      successMessage.value= 'Purchase added successfully'
+      fetchCountries()
+      successDialogRef.value?.showModal()
+      setTimeout(() => { successDialogRef.value?.close() }, 2000)
+    }
+
     function nextPage() {
         if (hasNext.value) page.value++
     }
@@ -67,6 +76,11 @@
     <template>
       <div class="card bg-base-100 shadow-sm w-full">
         <div class="card-body">
+          <dialog ref="successDialogRef" class="modal">
+            <div class="modal-box text-center">
+              <p class="text-success font-semibold">{{ successMessage }}</p>
+            </div>
+          </dialog>
           <div class="flex items-center justify-between gap-2 mb-4">
             <h2 class="text-lg font-bold text-gray-500">Purchases Table</h2>
 
@@ -132,7 +146,7 @@
             <span>Page {{ page }} ({{ totalCount }} total)</span>
             <button class="btn btn-sm btn-warning" :disabled="!hasNext" @click="nextPage">Next</button>
           </div>
-          <PurchaseFormModal ref="formModal" />
+          <PurchaseFormModal ref="formModal" @created="onPurchaseCreated" />
         </div>
       </div>
     </template>
