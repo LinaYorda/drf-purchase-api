@@ -11,6 +11,9 @@ const city = ref('')
 const postalCode = ref('')
 const countryId = ref('')
 const purchaseDate = ref('')
+const saving = ref(false)
+const errorMessage=ref('')
+const emit = defineEmits(['created'])
 
 
 const items = ref([
@@ -43,6 +46,30 @@ function open() {
 
 function close() {
   dialogRef.value?.close()
+}
+
+async function upload() {
+  saving.value=true
+  errorMessage.value=''
+  const response = await apiFetch('/purchases/', {
+    method: 'POST',
+    body: JSON.stringify({
+      street_address: streetAddress.value,
+      city: city.value,
+      postal_code: postalCode.value,
+      country: countryId.value,
+      purchase_date: purchaseDate.value,
+      items: items.value.map(({ product_name, quantity, unit_price}) => ({ product_name, quantity, unit_price})),
+        }),
+      })
+  saving.value=false
+  if (!response.ok) {
+    const data = await response.json()
+    errorMessage.value= Object.values(data).flat().join(' ')
+    return
+  }
+  close()
+  emit('created')
 }
 
 onMounted(fetchCountries)
@@ -91,10 +118,13 @@ defineExpose({ open, close })
           </div>
           <p class="text-right font-semibold mt-3">Total: {{ total.toFixed(2) }}</p>
         </div>
-
+      <p v-if="errorMessage" class="text-error text-sm">{{ errorMessage }}</p>
       </form>
       <div class="modal-action">
         <button class="btn" @click="close">Close</button>
+        <button class="btn btn-warning" :disabled="saving" @click="upload">
+          {{ saving ? 'Uploading...' : 'Upload' }}
+        </button>
       </div>
     </div>
     <form method="dialog" class="modal-backdrop">
