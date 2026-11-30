@@ -12,6 +12,7 @@ class PurchaseCreateTests(APITestCase):
         self.manager.groups.add(self.manager_group)
         self.country=Country.objects.create(name='Testland', continent='Europe')
 
+    # test creating a purchase with manager
     def test_create_purchase_with_items(self):
         self.client.force_authenticate(user=self.manager)
         payload = {
@@ -62,7 +63,7 @@ class PurchaseCreateTests(APITestCase):
         response = self.client.post('/api/purchases/', payload, format='json')
         self.assertEqual(response.status_code, 403)
 
-
+    # n+1 query problem
     def test_purchase_list_query_count(self):
         self.client.force_authenticate(user=self.manager)
         for i in range(3):
