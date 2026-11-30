@@ -5,6 +5,7 @@ services:
       - "9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
 
   grafana:
     image: grafana/grafana:latest
@@ -12,11 +13,15 @@ services:
       - "3000:3000"
     depends_on:
       - prometheus
+    volumes:
+      - grafana_data:/var/lib/grafana
 
   loki:
     image: grafana/loki:latest
     ports:
       - "3100:3100"
+    volumes:
+      - loki_data:/loki
 
   promtail:
     image: grafana/promtail:latest
@@ -26,3 +31,9 @@ services:
     command: -config.file=/etc/promtail/config.yml
     depends_on:
       - loki
+
+
+volumes:
+    prometheus_data:
+    loki_data:
+    grafana_data:
