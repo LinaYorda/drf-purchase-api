@@ -9,3 +9,5 @@ jobs:
       - uses: astral-sh/setup-uv@v3
       - run: uv sync
       - run: uv run python manage.py test
+        env:
+          SECRET_KEY: dummy-ci-secret-key
