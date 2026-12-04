@@ -29,6 +29,24 @@ class PurchaseCreateTests(APITestCase):
         response = self.client.post('/api/purchases/', payload, format='json')
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.data['price'], '19.98')
+    def test_create_purchase_with_multiple_items(self):
+        self.client.force_authenticate(user=self.manager)
+        payload = {
+            'street_address': '123 Main St.',
+            'city': 'Testville',
+            'postal_code': '12345',
+            'country': self.country.id,
+            'purchase_date': '2026-11-29',
+            'items': [
+                { 'product_name': 'Test Book', 'quantity': 2, 'unit_price': '9.99'},
+                {'product_name': 'Test Pen', 'quantity': 3, 'unit_price': '1.50'}
+
+            ]
+            }
+        response = self.client.post('/api/purchases/', payload, format='json')
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['price'], '24.48')
+
 
     # managers cant create purchases without items
     def test_create_purchase_without_items(self):
