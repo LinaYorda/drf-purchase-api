@@ -1,7 +1,7 @@
-<script setup>
-import { user } from '../auth.js';
+<script setup lang="ts">
+import { user } from '../auth';
 import { ref, computed } from 'vue';
-import { apiFetch} from '../api.js'
+import { apiFetch} from '../api'
 
 const oldPassword= ref('');
 const newPassword=ref('');
@@ -11,12 +11,12 @@ const changingPassword=ref(false)
 
 const accountAgeDays=computed(() => {
   if (!user.value?.date_joined) return null;
-  return Math.floor((Date.now() - new Date(user.value.date_joined)) / (1000 * 60 * 60 * 24));
+  return Math.floor((Date.now() - new Date(user.value.date_joined).getTime()) / (1000 * 60 * 60 * 24));
 });
 
 const daysSinceLastLogin = computed(() => {
   if (!user.value?.last_login) return null;
-  return Math.floor((Date.now() - new Date(user.value.last_login)) / (1000 * 60 * 60 * 24));
+  return Math.floor((Date.now() - new Date(user.value.last_login).getTime()) / (1000 * 60 * 60 * 24));
 
 });
 

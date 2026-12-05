@@ -4,7 +4,7 @@ import HomeView from '../views/HomeView.vue';
 import Login from '../views/Login.vue';
 import Purchases from '../views/Purchases.vue';
 import Shipping from '../views/Shipping.vue';
-import { isLoggedIn, checkAuth } from '../auth.js';
+import { isLoggedIn, checkAuth } from '../auth';
 import Logout from '../views/Logout.vue';
 import Profile from '../views/Profile.vue';
 

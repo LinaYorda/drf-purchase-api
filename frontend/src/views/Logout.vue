@@ -1,7 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { logout } from '../auth.js'
+import { logout } from '../auth'
 
 const router = useRouter()
 

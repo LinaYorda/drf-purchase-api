@@ -1,7 +1,7 @@
-    <script setup>
+    <script setup lang="ts">
     import { ref, onMounted, watch } from 'vue'
     import { FlexRender, tableFeatures, useTable } from '@tanstack/vue-table'
-    import { apiFetch } from '../api.js'
+    import { apiFetch } from '../api'
 
     const features = tableFeatures({})
     const countries = ref([])
@@ -25,7 +25,7 @@
     const searchValue = ref('')
 
     async function fetchCountries() {
-        const params = new URLSearchParams({ page: page.value })
+        const params = new URLSearchParams({ page: page.value.toString() })
         if (searchValue.value) {
             params.set('search', searchValue.value)
         }

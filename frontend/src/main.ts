@@ -2,8 +2,8 @@ import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
 import router from './router'
-import { setUnauthorizedHandler } from './api.js'
-import { user } from './auth.js'
+import { setUnauthorizedHandler } from './api'
+import { user } from './auth'
 
 setUnauthorizedHandler(() => {
     user.value = null
