@@ -1,8 +1,8 @@
-<script setup>
-import { user } from '../auth.js';
+<script setup lang="ts">
+import { user } from '../auth';
 
-function closeDropdown(event) {
-    event.currentTarget.blur();
+function closeDropdown(event: Event) {
+  (event.currentTarget as  HTMLElement)?.blur();
 }
 </script>
 

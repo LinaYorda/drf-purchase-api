@@ -1,7 +1,19 @@
 import { ref, computed } from 'vue'
-import { apiFetch } from './api.js'
+import { apiFetch } from './api'
 
-export const user = ref(null)   // { username } or null
+interface User {
+    username: string
+    first_name: string
+    last_name: string
+    email: string
+    groups: string[]
+    date_joined: string
+    last_login: string | null
+    is_staff: boolean
+    is_active: boolean
+}
+
+export const user = ref<User | null>(null)  // { username } or null
 export const isLoggedIn = computed(() => user.value !== null)
 
 let checked = false
@@ -19,7 +31,7 @@ export async function checkAuth() {
     }
 }
 
-export async function login(username, password) {
+export async function login(username: string, password: string) {
     await apiFetch('/csrf/')   // GET request: makes sure the csrftoken cookie exists
     const response = await apiFetch('/login/', {
         method: 'POST',
