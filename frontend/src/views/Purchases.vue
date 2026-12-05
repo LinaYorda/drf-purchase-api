@@ -1,19 +1,43 @@
-    <script setup>
+    <script setup lang="ts">
     import { ref, onMounted, watch } from 'vue'
     import { FlexRender, tableFeatures, useTable } from '@tanstack/vue-table'
-    import { apiFetch } from '../api.js'
+    import { apiFetch } from '../api'
     import  PurchaseFormModal  from "../components/PurchaseFormModal.vue";
 
 
-    const formModal = ref(null)
-    const successDialogRef=ref(null)
+
+    interface PurchasedItem {
+  id: number
+  product_name: string
+  quantity: number
+  unit_price: string
+}
+
+interface Purchase {
+  id: number
+  title: string
+  street_address: string
+  city: string
+  postal_code: string
+  country: number
+  country_name: string
+  continent: string
+  purchase_date: string
+  price: string
+  items: PurchasedItem[]
+}
+
+
+
+    const formModal = ref<InstanceType<typeof PurchaseFormModal> | null >(null)
+    const successDialogRef=ref<HTMLDialogElement | null>(null)
     const successMessage=ref('')
     function openAddModal() {
       formModal.value?.open()
     }
 
     const features = tableFeatures({})
-    const purchases = ref([])
+    const purchases = ref<Purchase[]>([])
     const columns = [
         { header: 'Title', accessorKey: 'title' },
         { header: 'City', accessorKey: 'city' },
@@ -24,7 +48,7 @@
         
     ]
 
-    const table = useTable({
+    const table = useTable<typeof features, Purchase>({
         data: purchases,
         columns,
         features
@@ -37,12 +61,12 @@
     const searchValue = ref('')
 
     const expanded = ref(new Set())
-    function toggle(id) {
+    function toggle(id: number) {
         expanded.value.has(id) ? expanded.value.delete(id) : expanded.value.add(id)
     }
 
     async function fetchCountries() {
-        const params = new URLSearchParams({ page: page.value })
+        const params = new URLSearchParams({ page: page.value.toString() })
         if (searchValue.value) {
             params.set('search', searchValue.value)
         }

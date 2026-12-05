@@ -1,6 +1,6 @@
-<script setup>
-import { user } from '../auth.js';
-import {apiFetch} from "../api.js";
+<script setup lang="ts">
+import { user } from '../auth';
+import {apiFetch} from "../api";
 import {onMounted, ref} from "vue";
 
 

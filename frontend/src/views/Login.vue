@@ -1,9 +1,9 @@
- <script setup>
+ <script setup lang="ts">
 
 
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { login } from '../auth.js'
+import { login } from '../auth'
 
 const router = useRouter()
 const username = ref('')

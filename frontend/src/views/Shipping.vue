@@ -1,12 +1,21 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
-import { apiFetch } from '../api.js'
+import { apiFetch } from '../api'
 
 const trackingNumber = ref('')
-const result = ref(null)
-const error = ref(null)
+const result = ref<ShippingResult | null>(null)
+const error = ref<string | null>(null)
 const loading = ref(false)
 const TRACKING_PATTERN = /^TRACK\d{6}$/
+
+
+interface ShippingResult {
+  tracking_number: string
+  carrier: string
+  status: string
+  estimated_delivery: string
+}
+
 
 async function search() { 
     error.value = ''

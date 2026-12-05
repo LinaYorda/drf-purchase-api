@@ -1,22 +1,34 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { apiFetch } from '../api.js'
+import { apiFetch } from '../api'
+
+interface Country {
+  id: number
+  name: string
+}
+
+interface PurchaseItem {
+  product_name: string
+  quantity: number
+  unit_price: number | string
+
+}
 
 
 
-const dialogRef = ref(null)
-const countries = ref([])
+const dialogRef = ref<HTMLDialogElement | null>(null)
+const countries = ref<Country[]>([])
 const streetAddress = ref('')
 const city = ref('')
 const postalCode = ref('')
-const countryId = ref('')
+const countryId = ref<number | string>('')
 const purchaseDate = ref('')
 const saving = ref(false)
 const errorMessage=ref('')
 const emit = defineEmits(['created'])
 
 
-const items = ref([
+const items = ref<PurchaseItem[]>([
   {
     product_name: '', quantity: 1, unit_price: ''
   }
@@ -26,7 +38,7 @@ function addItem() {
   items.value.push({ product_name: '', quantity: 1, unit_price: ''})
 }
 
-function removeItem(index) {
+function removeItem(index: number) {
   items.value.splice(index,1)
 }
 
