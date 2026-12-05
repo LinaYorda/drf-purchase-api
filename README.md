@@ -1,23 +1,15 @@
-# Purchase Management System: Django REST Framework, Vue.js, Tailwind CSS & daisyUI
+# Purchase Management System: Django REST Framework, Vue.js, TypeScript, Tailwind CSS & daisyUI
 
 A full-stack purchase management system for a small book shop, with a Django REST Framework backend and a Vue.js frontend (styled with Tailwind CSS and daisyUI) that consumes the API.
-
-<p align="center">
-  <img src="docs/screenshots/drf-purchase-api-user-dashboard.png" width="820" alt="Dashboard after login">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/drf-purchase-api-profile.png" width="820" alt="User profile page">
-</p>
-
-<p align="center"><i>More screenshots (login, tables, shipping status) in the <a href="../../wiki/Screenshots">Wiki</a>.</i></p>
 
 ## Used Stack
 
 - Django and Django REST Framework (REST API)
 - SQLite
-- Vue.js 3 (Vite), Vue Router, TanStack Table
+- Vue.js 3 (Vite), Vue Router, TanStack Table, TypeScript
 - Tailwind CSS and daisyUI
+- Prometheus, Grafana, Loki + Promtail (observability — metrics, dashboards, logs)
+- Docker Compose (observability stack), GitHub Actions (CI)
 - uv package manager (Python), npm (frontend)
 
 ## Setup
@@ -64,6 +56,12 @@ Set these in `.env` (see `.env.example`):
 
 The browser only lets the frontend call the API because `http://localhost:5173` is listed in `CORS_ALLOWED_ORIGINS` in `config/settings.py`. If you run the frontend on a different port, add that origin there, or requests will fail with a CORS error.
 
+## Running tests
+
+```bash
+uv run python manage.py test
+```
+
 ## API Endpoints
 
 All endpoints are under `/api/`. List endpoints are paginated (100 per page, use `?page=2`).
@@ -94,6 +92,14 @@ All endpoints are under `/api/`. List endpoints are paginated (100 per page, use
 - components/ — shared layout pieces (Header, Sidebar, Footer).
 - router/ — route definitions.
 - App.vue — page shell: header, collapsible sidebar (daisyUI drawer), content area, footer.
+
+## Observability
+
+```bash
+docker compose up
+```
+
+Spins up Prometheus (metrics), Grafana (dashboards), and Loki + Promtail (log aggregation) alongside the Django app. Grafana is available at `http://localhost:3000`; the pre-built "Django Observability" dashboard covers request rate, DB query rate, p95 latency, error rate, and live logs.
 
 ## Status
 
