@@ -160,10 +160,20 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
+
+    'formatters': {
+        'json': {
+            '()': 'pythonjsonlogger.jsonlogger.JsonFormatter',
+            'format': '%(asctime)s %(levelname)s %(name)s %(message)s',
+
+        },
+
+    },
     'handlers': {
         'file': {
             'class': 'logging.FileHandler',
             'filename': BASE_DIR / 'logs' / 'debug.log',
+            'formatter': 'json',
         },
     },
     'root': {
