@@ -101,6 +101,10 @@ docker compose up
 
 Spins up Prometheus (metrics), Grafana (dashboards), and Loki + Promtail (log aggregation) alongside the Django app. Grafana is available at `http://localhost:3000`; the pre-built "Django Observability" dashboard covers request rate, DB query rate, p95 latency, error rate, and live logs.
 
+Django logs are written as structured JSON (via `python-json-logger`), so Loki queries can filter on fields like log level or status code with `| json` instead of grepping raw text.
+
+A second "Business Metrics" dashboard queries `db.sqlite3` directly (via the `frser-sqlite-datasource` Grafana plugin) for application-level data — revenue and purchases per day, top countries/products, and more — alongside the infra-focused dashboard above.
+
 ## Status
 
 🚧 Work in progress. Core features (auth, Countries/Purchases/Shipping Status tables, realistic seed data) are working. See the [Roadmap](../../wiki/Roadmap) in the Wiki for the current Done/Planned list.

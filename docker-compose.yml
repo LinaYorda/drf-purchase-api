@@ -8,6 +8,8 @@ services:
       - prometheus_data:/prometheus
 
   grafana:
+    environment:
+      - GF_INSTALL_PLUGINS=frser-sqlite-datasource
     image: grafana/grafana:latest
     ports:
       - "3000:3000"
@@ -15,6 +17,7 @@ services:
       - prometheus
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./db.sqlite3:/var/lib/grafana-sqlite/db.sqlite3:ro
 
   loki:
     image: grafana/loki:latest
