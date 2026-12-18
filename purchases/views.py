@@ -7,7 +7,7 @@ from .serializers import PurchaseSerializer, PurchasedItemSerializer
 from rest_framework.response import Response
 from .permissions import IsManager
 from rest_framework.permissions import IsAuthenticated
-
+from rest_framework import filters
 
 
 # Create your views here.
@@ -24,6 +24,9 @@ class PurchaseViewSet(viewsets.ModelViewSet):
             return [IsAuthenticated()]
         return [IsAuthenticated(), IsManager()]
 
+
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['city', 'street_address', 'postal_code', 'country__name', 'items__product_name']
     #queryset = Purchase.objects.prefetch_related('items')
     queryset = Purchase.objects.select_related('country').prefetch_related('items')
     serializer_class = PurchaseSerializer
