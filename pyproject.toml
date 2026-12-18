@@ -11,4 +11,5 @@ dependencies = [
     "djangorestframework>=3.18.1",
     "factory-boy>=3.3.3",
     "python-dotenv>=1.2.3",
+    "python-json-logger>=4.2.0",
 ]
