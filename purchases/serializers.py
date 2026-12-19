@@ -4,6 +4,7 @@ from .models import Purchase, PurchasedItem
 
 
 class PurchasedItemSerializer(serializers.ModelSerializer):
+    purchase_date = serializers.DateField(source='purchase.purchase_date', read_only=True)
     class Meta:
         model = PurchasedItem
         fields = '__all__'

@@ -7,12 +7,14 @@ import Shipping from '../views/Shipping.vue';
 import { isLoggedIn, checkAuth } from '../auth';
 import Logout from '../views/Logout.vue';
 import Profile from '../views/Profile.vue';
+import PurchasedItems from "../views/PurchasedItems.vue";
 
 const routes = [
     { path: '/', redirect: '/home' },
     { path: '/home', component: HomeView },
     { path: '/countries', component: CountryList },
     { path: '/purchases', component: Purchases },
+    { path: '/purchased-items', component: PurchasedItems },
     { path: '/shipping-status', component: Shipping },
     { path: '/login', component: Login, meta: { hideChrome: true, public: true } },
     { path: '/logout', component: Logout},

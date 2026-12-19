@@ -27,6 +27,7 @@ python manage.py migrate
 python manage.py createsuperuser   # follow the prompts to set your own admin login
 python manage.py mock_data_simulator      # optional: seeds countries/purchases/purchased items 
 python manage.py seed_shipping_mock_data  # optional: generates fake shipping tracking data
+python manage.py create_groups --manager-username <name> --manager-password <pass> --employee-username <name> --employee-password <pass>  # optional: creates Managers/Employees groups + demo accounts in each
 python manage.py runserver                # http://localhost:8000
 ```
 
@@ -70,6 +71,7 @@ All endpoints are under `/api/`. List endpoints are paginated (100 per page, use
 |---|---|
 | `/api/countries/` | List of countries |
 | `/api/purchases/` | List and create purchases (router-based viewset) |
+| `/api/purchased-items/` | List all purchased items (searchable by product name) |
 | `/api/purchased-items/<id>/` | Purchased item detail |
 | `/api/shipping-status/<tracking_number>/` | Shipping status by tracking number |
 | `/api/login/`, `/api/logout/`, `/api/me/`, `/api/csrf/` | Session-based authentication |
@@ -88,7 +90,7 @@ All endpoints are under `/api/`. List endpoints are paginated (100 per page, use
 
 **Frontend** (`frontend/src/`)
 
-- views/ — pages (Home, Countries, Purchases, Shipping, Profile, Login, Logout).
+- views/ — pages (Home, Countries, Purchases, Purchased Items, Shipping, Profile, Login, Logout).
 - components/ — shared layout pieces (Header, Sidebar, Footer).
 - router/ — route definitions.
 - App.vue — page shell: header, collapsible sidebar (daisyUI drawer), content area, footer.

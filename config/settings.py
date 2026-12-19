@@ -44,11 +44,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'django_filters',
     'purchases',
     'countries',
     'shipping',
     'seeding',
     'corsheaders',
+
 ]
 
 MIDDLEWARE = [
