@@ -4,8 +4,6 @@
     import { apiFetch } from '../api'
     import  PurchaseFormModal  from "../components/PurchaseFormModal.vue";
 
-
-
     interface PurchasedItem {
   id: number
   product_name: string
@@ -27,7 +25,10 @@ interface Purchase {
   items: PurchasedItem[]
 }
 
-
+interface Country {
+  id: number
+  name: string
+}
 
     const formModal = ref<InstanceType<typeof PurchaseFormModal> | null >(null)
     const successDialogRef=ref<HTMLDialogElement | null>(null)
@@ -60,9 +61,20 @@ interface Purchase {
     const hasPrevious = ref(false)
     const searchValue = ref('')
 
+    const countryOptions = ref<Country[]>([])
+    const selectedCountry = ref<number | string>('')
+    const priceMin = ref<number | string>('')
+    const priceMax = ref<number | string>('')
+
     const expanded = ref(new Set())
     function toggle(id: number) {
         expanded.value.has(id) ? expanded.value.delete(id) : expanded.value.add(id)
+    }
+
+    async function fetchCountryOptions() {
+      const response = await apiFetch('/countries/all/')
+      if (!response.ok) return
+      countryOptions.value = await response.json()
     }
 
     async function fetchCountries() {
@@ -70,6 +82,9 @@ interface Purchase {
         if (searchValue.value) {
             params.set('search', searchValue.value)
         }
+        if (selectedCountry.value) params.set('country', selectedCountry.value.toString())
+        if (priceMin.value) params.set('price_min', priceMin.value.toString())
+        if (priceMax.value) params.set('price_max', priceMax.value.toString())
         const response = await apiFetch(`/purchases/?${params.toString()}`)
         if (!response.ok) return
         const data = await response.json()
@@ -93,8 +108,8 @@ interface Purchase {
         if (hasPrevious.value) page.value--
     }
 
-    watch([searchValue, page], fetchCountries)
-    onMounted(fetchCountries)
+    watch([searchValue, page, selectedCountry, priceMax, priceMin], fetchCountries)
+    onMounted(() => { fetchCountries(); fetchCountryOptions() })
     </script>
 
     <template>
@@ -117,6 +132,12 @@ interface Purchase {
               </svg>
               <input v-model="searchValue" type="search" placeholder="Search countries..." />
             </label>
+            <select v-model="selectedCountry" class="select select-sm">
+              <option value="">All Countries</option>
+              <option v-for="c in countryOptions" :key="c.id" :value="c.id">{{ c.name }}</option>
+            </select>
+            <input v-model="priceMin" type="number" placeholder="Min price" class="input input-sm w-24" />
+            <input v-model="priceMax" type="number" placeholder="Max price" class="input input-sm w-24" />
             <button class="btn btn-warning btn-sm" @click="openAddModal()">+ Add purchase</button>
           </div>
 
