@@ -35,8 +35,41 @@ services:
     depends_on:
       - loki
 
+  db:
+    image: postgres:17-alpine
+    environment:
+      - POSTGRES_DB=${DB_NAME:-drf_purchase}
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_ENGINE=django_prometheus.db.backends.postgresql
+      - DB_NAME=${DB_NAME:-drf_purchase}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=db
+      - DB_PORT=5432
+      - SECRET_KEY=${SECRET_KEY}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-localhost,127.0.0.1}
+    depends_on:
+      - db
+  web:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - app
 
 volumes:
     prometheus_data:
     loki_data:
     grafana_data:
+    postgres_data:

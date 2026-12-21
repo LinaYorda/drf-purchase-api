@@ -57,6 +57,8 @@ Set these in `.env` (see `.env.example`):
 
 The browser only lets the frontend call the API because `http://localhost:5173` is listed in `CORS_ALLOWED_ORIGINS` in `config/settings.py`. If you run the frontend on a different port, add that origin there, or requests will fail with a CORS error.
 
+See [docs/deployment.md](docs/deployment.md) for running the full stack (frontend, backend, Postgres) with Docker Compose.
+
 ## Running tests
 
 ```bash
@@ -94,6 +96,8 @@ All endpoints are under `/api/`. List endpoints are paginated (100 per page, use
 - components/ — shared layout pieces (Header, Sidebar, Footer).
 - router/ — route definitions.
 - App.vue — page shell: header, collapsible sidebar (daisyUI drawer), content area, footer.
+
+See [docs/data-model.md](docs/data-model.md) for the DB columns and how to change them.
 
 ## Observability
 
